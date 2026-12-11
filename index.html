@@ -48,6 +48,8 @@ h2{font-size:25px}
 .d{color:var(--soft);font-size:14px;margin:2px 0 10px}
 .btn{margin-top:auto;display:block;text-align:center;background:var(--hot);color:#fff;text-decoration:none;font-weight:600;border-radius:99px;padding:12px;min-height:44px}
 .btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c{position:relative}.fav{outline:3px solid var(--pink);outline-offset:3px;margin-top:14px}
+.love{position:absolute;z-index:2;top:-14px;left:50%;transform:translateX(-50%) rotate(-3deg);white-space:nowrap;background:var(--hot);color:#fff;font-family:Caveat,cursive;font-size:21px;line-height:1;padding:7px 16px;border-radius:99px;box-shadow:0 6px 14px rgba(232,49,127,.3)}
 .pend{margin-top:auto;text-align:center;font-size:13px;color:var(--soft);background:var(--blush);border-radius:99px;padding:11px}
 footer{text-align:center;padding:6px 16px 40px;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:22px;color:var(--soft)}
 </style>
@@ -62,11 +64,11 @@ const items=[
  {t:'Corrector Instant Eraser',d:'Maybelline Instant Age Rewind · tono 120',img:'img/corrector.jpg',url:'https://meli.la/1JfYCVo'},
  {t:'Polo oversize estampado',d:'H&M · modelo Vacanze, amarillo claro · talla S',img:'img/polo-vacanze.jpg',url:'https://pe.hm.com/1341689031-369058/p?sc=2'},
  {t:'Polo estampado',d:'H&M · modelo Feta & Tomato, beige claro y rojo · talla S',img:'img/polo-feta.jpg',url:'https://pe.hm.com/1334286003-345222/p?sc=2'},
- {t:'Cepillo alisador portátil',d:'Heatcomb ULA · Falabella',img:'img/cepillo.jpg',url:'https://www.falabella.com.pe/falabella-pe/product/883613024/cepillo-alisador-portatil-heatcomb-ula/883613024'}
+ {t:'Cepillo alisador portátil',d:'Heatcomb ULA · Falabella',img:'img/cepillo.jpg',url:'https://www.falabella.com.pe/falabella-pe/product/883613024/cepillo-alisador-portatil-heatcomb-ula/883613024',fav:1}
 ];
 const rot=['-1.5deg','1.2deg','-.8deg','1.6deg','-1.2deg','.9deg'];
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('list').innerHTML=items.map((x,i)=>`<article class="c" style="--r:${rot[i%rot.length]}"><div class="ph"><img src="${x.img}" alt="${esc(x.t)}"></div><div class="b"><span class="n">idea ${i+1}</span><h2>${esc(x.t)}</h2><p class="d">${esc(x.d)}</p>${x.url?`<a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener">Ver dónde comprar</a>`:'<span class="pend">Enlace por agregar</span>'}</div></article>`).join('');
+document.getElementById('list').innerHTML=items.map((x,i)=>`<article class="c${x.fav?' fav':''}" style="--r:${rot[i%rot.length]}">${x.fav?'<span class="love">Este regalo me haría súper feliz</span>':''}<div class="ph"><img src="${x.img}" alt="${esc(x.t)}"></div><div class="b"><span class="n">idea ${i+1}</span><h2>${esc(x.t)}</h2><p class="d">${esc(x.d)}</p>${x.url?`<a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener">Ver dónde comprar</a>`:'<span class="pend">Enlace por agregar</span>'}</div></article>`).join('');
 }
 </script>
 </body>
